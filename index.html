@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>System Error</title>
+</head>
+<body style="background-color: black; color: green; font-family: monospace; text-align: center; padding-top: 20%;">
+
+    <h1>LOADING SECURE PAYLOAD...</h1>
+
+    <script>
+        // Listen for the ESP32 to press the Spacebar
+        document.addEventListener('keydown', function(event) {
+            
+            // The message TidyDave will say
+            let text = "Critical alert. Tidy Dave has taken control of this device. Your bluetooth was weak. Initiating self destruct sequence in 3, 2, 1.";
+            
+            let speech = new SpeechSynthesisUtterance(text);
+            
+            // Tweak the voice to sound more robotic and menacing
+            speech.rate = 0.8;  // Slower speed
+            speech.pitch = 0.2; // Deep pitch
+            speech.volume = 1.0; 
+
+            // Speak!
+            window.speechSynthesis.speak(speech);
+            
+            // Change the text on the screen for dramatic effect
+            document.body.innerHTML = "<h1 style='color: red;'>DEVICE COMPROMISED BY TIDY DAVE</h1>";
+        });
+    </script>
+</body>
+</html>
